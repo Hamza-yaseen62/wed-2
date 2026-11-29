@@ -658,12 +658,13 @@
       }
       .venue {
         font:
-          600 21px Cinzel,
+          600 clamp(12px, 4vw, 21px) Cinzel,
           serif;
-        letter-spacing: 0.12em;
+        letter-spacing: clamp(0.01em, 0.3vw, 0.08em);
         text-transform: uppercase;
         color: var(--wine);
         margin-top: 10px;
+        white-space: nowrap;
       }
       .addr {
         font-size: 16px;
@@ -835,7 +836,8 @@
           <div class="fam rv d2">Together with their families</div>
           <div class="name foil rv d2">Muhammad<br />Junaid</div>
           <div class="div rv d3"><i></i></div>
-          <div class="par rv d3"><small>Son of</small>Orangzeb</div>
+          <!-- <div class="par rv d3"><small>Son of</small>Orangzeb</div> -->
+           <div class="name foil rv d2">Son of<br />Orangzeb</div>
           <div class="amp rv d3">&amp;</div>
           <!-- <div class="par rv d4"><small>Daughter of</small>Ubaidullah</div> -->
            <div class="name foil rv d2">Daughter of<br />Ubaidullah</div>
@@ -907,7 +909,7 @@
             <div><small>Lunch</small><b>12:30 PM</b></div>
           </div>
           <div class="div"><i></i></div>
-          <div class="venue">Tania -A Marriage Hall</div>
+          <div class="venue">Tania Marriage Lawn A</div>
           <p class="addr">
              Rehmania Masjid Near Jungle School, Saeed-Abad, Baldia Town, Karachi
           </p>
