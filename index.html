@@ -69,7 +69,7 @@
         z-index: 0;
         pointer-events: none;
       }
-      .jasmine-field {
+      .jf {
         position: fixed;
         inset: 0;
         z-index: 0;
@@ -78,78 +78,18 @@
       }
       .jasmine {
         position: absolute;
-        bottom: var(--rest, 0px);
+        bottom: var(--rest, 0);
         width: var(--size, 86px);
         height: var(--size, 86px);
         opacity: 0.88;
         filter: drop-shadow(0 2px 7px #0008);
-        animation: jasmine-fall 6.5s cubic-bezier(0.28, 0.72, 0.32, 1) both;
+        animation: fall 6.5s cubic-bezier(0.28, 0.72, 0.32, 1) both;
         animation-play-state: paused;
       }
       body:not(.lock) .jasmine {
         animation-play-state: running;
       }
-      .j1 {
-        left: 1%;
-        --size: 78px;
-        --rest: -12px;
-        animation-delay: 0.2s;
-      }
-      .j2 {
-        left: 10%;
-        --size: 96px;
-        --rest: 8px;
-        animation-delay: 0.8s;
-      }
-      .j3 {
-        left: 20%;
-        --size: 72px;
-        --rest: -16px;
-        animation-delay: 1.4s;
-      }
-      .j4 {
-        left: 30%;
-        --size: 92px;
-        --rest: 4px;
-        animation-delay: 2s;
-      }
-      .j5 {
-        left: 40%;
-        --size: 80px;
-        --rest: -9px;
-        animation-delay: 2.6s;
-      }
-      .j6 {
-        left: 50%;
-        --size: 100px;
-        --rest: 10px;
-        animation-delay: 3.2s;
-      }
-      .j7 {
-        left: 60%;
-        --size: 74px;
-        --rest: -14px;
-        animation-delay: 3.8s;
-      }
-      .j8 {
-        left: 70%;
-        --size: 90px;
-        --rest: 6px;
-        animation-delay: 4.4s;
-      }
-      .j9 {
-        left: 80%;
-        --size: 82px;
-        --rest: -10px;
-        animation-delay: 5s;
-      }
-      .j10 {
-        left: 90%;
-        --size: 94px;
-        --rest: 8px;
-        animation-delay: 5.6s;
-      }
-      @keyframes jasmine-fall {
+      @keyframes fall {
         0% {
           transform: translate3d(0, calc(-100vh - 130px), 0) rotate(-35deg);
           opacity: 0;
@@ -158,17 +98,14 @@
           opacity: 0.9;
         }
         82% {
-          transform: translate3d(0, 0, 0) rotate(12deg);
+          transform: rotate(12deg);
           opacity: 0.9;
         }
         90% {
           transform: translate3d(0, -13px, 0) rotate(-4deg);
         }
-        96% {
-          transform: translate3d(0, 0, 0) rotate(2deg);
-        }
         100% {
-          transform: translate3d(0, 0, 0) rotate(0);
+          transform: none;
           opacity: 0.9;
         }
       }
@@ -180,7 +117,7 @@
         -webkit-text-fill-color: transparent;
       }
       .cz {
-        font-family: Cinzel, "Times New Roman", serif;
+        font-family: Cinzel, serif;
         letter-spacing: 0.18em;
         text-transform: uppercase;
       }
@@ -354,10 +291,11 @@
         height: 70px;
       }
       .seal span {
-        font-size: 11px;
+        font:
+          11px Cinzel,
+          serif;
         letter-spacing: 0.3em;
         text-transform: uppercase;
-        font-family: Cinzel, serif;
       }
       @keyframes glow {
         50% {
@@ -411,23 +349,10 @@
       }
       .name {
         font:
-          600 clamp(30px, 9.4vw, 42px)/1.05 Cinzel,
+          600 clamp(26px, 8vw, 36px)/1.1 Cinzel,
           serif;
         letter-spacing: 0.1em;
-        margin: 14px 0 4px;
-      }
-      .par {
-        font-size: 17px;
-        line-height: 1.35;
-      }
-      .par small {
-        display: block;
-        font-size: 11px;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: var(--gold);
-        font-family: Cinzel, serif;
-        margin-bottom: 2px;
+        margin: 12px 0 4px;
       }
       .amp {
         font:
@@ -442,7 +367,7 @@
         margin: 0 auto;
         opacity: 0.92;
       }
-      .scroll {
+      .drip {
         position: absolute;
         bottom: 18px;
         left: 50%;
@@ -469,33 +394,216 @@
         }
       }
 
-      /* date */
-      .date {
-        display: inline-block;
+      /* window + rope */
+      .win {
         position: relative;
-        margin: 30px auto 0;
-        padding: 26px 46px 22px;
-        border: 1px solid var(--gold);
-        background: linear-gradient(#ffffff08, #ffffff03);
+        width: 272px;
+        height: 340px;
+        margin: 44px auto 0;
+        perspective: 1100px;
       }
-      .date .dow {
+      .frame {
+        position: absolute;
+        inset: 0;
+        border-radius: 136px 136px 4px 4px;
+        border: 2px solid var(--gold);
+        box-shadow:
+          0 0 0 6px var(--oxb2),
+          0 0 0 7px var(--gold3),
+          0 24px 50px #000a;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #5a1424, #1c040a);
+      }
+      .view {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transform: scale(0.9);
+        opacity: 0.4;
+        transition:
+          transform 2s ease 0.1s,
+          opacity 1.6s ease 0.1s;
+      }
+      .win.open .view {
+        transform: none;
+        opacity: 1;
+      }
+      .win.open .view .num {
+        animation: pop 1.4s ease 0.9s both;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.6);
+          opacity: 0;
+          filter: blur(6px);
+        }
+        70% {
+          transform: scale(1.08);
+        }
+        100% {
+          transform: none;
+          opacity: 1;
+          filter: none;
+        }
+      }
+      .dow {
         font-size: 12px;
         color: var(--gold);
       }
-      .date .num {
+      .num {
         font:
           600 92px/1 Cinzel,
           serif;
         margin: 4px 0;
       }
-      .date .my {
+      .my {
         font-size: 13px;
         letter-spacing: 0.3em;
       }
-      .date .in {
+      .date-ur {
         font-size: 22px;
         color: var(--gold2);
         margin-top: 6px;
+      }
+      .sh {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        z-index: 2;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            #00000022 0 2px,
+            transparent 2px 14px
+          ),
+          var(--pat), linear-gradient(#6b1a2b, #3a0b16);
+        background-size: auto, 60px, auto;
+        border: 1px solid var(--gold);
+        transition: transform 2.2s cubic-bezier(0.55, 0, 0.15, 1) 0.05s;
+        backface-visibility: hidden;
+      }
+      .sh::after {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #c9a24b88;
+        border-radius: inherit;
+        background: linear-gradient(
+          135deg,
+          transparent 48%,
+          #c9a24b33 49% 51%,
+          transparent 52%
+        );
+      }
+      .sh.l {
+        left: 0;
+        transform-origin: left center;
+        border-radius: 136px 0 0 0;
+      }
+      .sh.r {
+        right: 0;
+        transform-origin: right center;
+        border-radius: 0 136px 0 0;
+      }
+      .win.open .sh.l {
+        transform: rotateY(-112deg);
+      }
+      .win.open .sh.r {
+        transform: rotateY(112deg);
+      }
+      .sh .kn {
+        position: absolute;
+        top: 50%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--gold2);
+        box-shadow: 0 0 6px #f0d78c;
+        z-index: 1;
+      }
+      .sh.l .kn {
+        right: 8px;
+      }
+      .sh.r .kn {
+        left: 8px;
+      }
+      .rope {
+        position: absolute;
+        top: -10px;
+        right: -26px;
+        width: 26px;
+        height: 0;
+        z-index: 3;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+      .rope::before {
+        content: "";
+        width: 3px;
+        height: 230px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--gold) 0 3px,
+          var(--gold2) 3px 5px,
+          var(--gold3) 5px 7px
+        );
+        box-shadow: 1px 0 3px #0008;
+        border-radius: 2px;
+        margin-top: 0;
+      }
+      .rope::after {
+        content: "";
+        width: 18px;
+        height: 34px;
+        margin-top: -2px;
+        border-radius: 50% 50% 40% 40%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #f6e2a0,
+          #b8892f 60%,
+          #6e4f14
+        );
+        box-shadow:
+          0 3px 8px #0008,
+          0 0 0 2px var(--oxb2),
+          0 0 0 3px var(--gold3);
+      }
+      .win:not(.open):not(.pull) .rope {
+        animation: sway 2.6s ease-in-out infinite;
+        transform-origin: top;
+      }
+      @keyframes sway {
+        50% {
+          transform: translateY(10px) rotate(2deg);
+        }
+      }
+      .win.pull .rope {
+        transform: translateY(46px);
+      }
+      .win.open .rope {
+        transform: none;
+        animation: none;
+      }
+      .hint {
+        margin-top: 22px;
+        font:
+          11px Cinzel,
+          serif;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--gold);
+        transition: opacity 0.6s;
+      }
+      .win.open ~ .hint,
+      .scr.open ~ .hint {
+        opacity: 0;
       }
       .cd {
         display: flex;
@@ -536,36 +644,73 @@
         text-transform: uppercase;
         text-decoration: none;
         cursor: pointer;
-        transition:
-          filter 0.2s,
-          transform 0.2s;
-      }
-      .btn.o {
-        background: transparent;
-        color: var(--gold2);
-      }
-      .btn:hover {
-        filter: brightness(1.12);
-        transform: translateY(-1px);
       }
       :focus-visible {
         outline: 2px solid var(--gold2);
         outline-offset: 3px;
       }
 
-      /* ornate card */
-      .card {
+      /* scroll */
+      .scr {
         position: relative;
         max-width: 380px;
         margin: 30px auto 0;
-        padding: 50px 26px 44px;
-        background: linear-gradient(160deg, #fbf2df, #efdfbd);
-        color: var(--ink);
+      }
+      .rod {
+        position: relative;
+        z-index: 2;
+        height: 26px;
+        margin: 0 -12px;
+        border-radius: 13px;
+        background: linear-gradient(
+          #3a0b16,
+          #8d6a22 30%,
+          #f0d78c 50%,
+          #8d6a22 72%,
+          #2e0710
+        );
+        box-shadow: 0 5px 12px #000a;
+      }
+      .rod::before,
+      .rod::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        width: 14px;
+        border-radius: 7px;
+        background: radial-gradient(circle at 40% 30%, #f6e2a0, #8d6a22);
         border: 1px solid var(--gold3);
+      }
+      .rod::before {
+        left: -8px;
+      }
+      .rod::after {
+        right: -8px;
+      }
+      .paper {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 2.8s cubic-bezier(0.45, 0.05, 0.25, 1);
+        margin: 0 6px;
         box-shadow:
-          0 0 0 6px var(--oxb2),
-          0 0 0 7px var(--gold),
-          0 26px 60px #000a;
+          inset 0 14px 14px -10px #0006,
+          inset 0 -14px 14px -10px #0006;
+      }
+      .scr.open .paper {
+        grid-template-rows: 1fr;
+      }
+      .pin {
+        overflow: hidden;
+        min-height: 0;
+      }
+      .card {
+        position: relative;
+        padding: 48px 26px 42px;
+        background: linear-gradient(160deg, #fbf2df, #efdfbd), var(--pat);
+        color: var(--ink);
+        border-left: 1px solid var(--gold3);
+        border-right: 1px solid var(--gold3);
       }
       .card::before {
         content: "";
@@ -574,7 +719,7 @@
         border: 1px solid #8d6a2288;
         pointer-events: none;
       }
-      .card .cn {
+      .cn {
         position: absolute;
         width: 54px;
         height: 54px;
@@ -622,14 +767,13 @@
           0 0 0 3px #f6ead1,
           0 0 0 4px var(--gold3);
       }
-      .card .when {
+      .when {
         font-size: 19px;
         font-weight: 600;
       }
       .times {
         display: flex;
         justify-content: center;
-        gap: 0;
         margin: 18px 0 6px;
       }
       .times div {
@@ -660,7 +804,7 @@
         font:
           600 clamp(12px, 4vw, 21px) Cinzel,
           serif;
-        letter-spacing: clamp(0.01em, 0.3vw, 0.08em);
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: var(--wine);
         margin-top: 10px;
@@ -672,9 +816,68 @@
         max-width: 250px;
         line-height: 1.4;
       }
-      .card .btn.o {
-        color: var(--wine);
-        border-color: var(--gold3);
+      .wax {
+        position: absolute;
+        z-index: 4;
+        left: 50%;
+        top: 50%;
+        width: 84px;
+        height: 84px;
+        margin: -42px 0 0 -42px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #b3283f,
+          #7a1020 60%,
+          #3d0610
+        );
+        box-shadow:
+          0 6px 16px #000b,
+          inset 0 0 0 4px #8d1a2e,
+          inset 0 0 0 5px #d4546a66;
+        display: grid;
+        place-items: center;
+        transition:
+          transform 0.9s ease,
+          opacity 0.9s ease;
+        animation: glow2 2.6s ease-in-out infinite;
+      }
+      .wax svg {
+        width: 46px;
+        height: 46px;
+        filter: invert(1) opacity(0.55);
+      }
+      @keyframes glow2 {
+        50% {
+          box-shadow:
+            0 6px 16px #000b,
+            0 0 34px #e0546d88,
+            inset 0 0 0 4px #8d1a2e;
+        }
+      }
+      .scr.open .wax {
+        transform: scale(1.5) rotate(25deg);
+        opacity: 0;
+        pointer-events: none;
+        animation: none;
+      }
+      .ribbon {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 8px;
+        margin-top: -4px;
+        background: linear-gradient(#7a1020, #b3283f, #7a1020);
+        transition:
+          opacity 0.6s,
+          transform 0.9s;
+      }
+      .scr.open .ribbon {
+        opacity: 0;
+        transform: scaleX(0.2);
       }
 
       footer {
@@ -693,46 +896,27 @@
         font-size: 16px;
         opacity: 0.85;
       }
-      .sig {
-        font:
-          600 12px/1.9 Cinzel,
-          serif;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--gold);
-      }
-      .toast {
-        position: fixed;
-        left: 50%;
-        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-        transform: translate(-50%, 40px);
-        background: var(--gold);
-        color: var(--oxb2);
-        padding: 10px 22px;
-        font:
-          600 11px Cinzel,
-          serif;
-        letter-spacing: 0.18em;
-        opacity: 0;
-        transition: 0.4s;
-        z-index: 60;
-      }
-      .toast.on {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
       @media (prefers-reduced-motion: reduce) {
         .rv {
           transition: none;
           opacity: 1;
           transform: none;
         }
-        .door {
-          transition-duration: 0.3s;
+        .sh,
+        .paper,
+        .view,
+        .rope {
+          transition-duration: 0.01s !important;
+          transition-delay: 0s !important;
         }
         .seal .ring,
-        .scroll,
-        .jasmine {
+        .drip,
+        .jasmine,
+        .wax,
+        .rope {
+          animation: none !important;
+        }
+        .win.open .num {
           animation: none;
         }
       }
@@ -741,11 +925,6 @@
   <body class="lock">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f0d78c" />
-          <stop offset=".5" stop-color="#b98a35" />
-          <stop offset="1" stop-color="#f0d78c" />
-        </linearGradient>
         <symbol id="corner" viewBox="0 0 60 60">
           <g
             fill="none"
@@ -787,17 +966,44 @@
             stroke-width="3"
             stroke-linecap="round"
           />
-          <path
-            d="M51 91c-15-9-24-5-30 4 12 7 22 5 30-4z"
-            fill="#a5c18b"
-          />
+          <path d="M51 91c-15-9-24-5-30 4 12 7 22 5 30-4z" fill="#a5c18b" />
           <g fill="#fffdf4" stroke="#dce8cf" stroke-width="1.5">
             <ellipse cx="60" cy="27" rx="13" ry="23" />
-            <ellipse cx="60" cy="27" rx="13" ry="23" transform="rotate(60 60 50)" />
-            <ellipse cx="60" cy="27" rx="13" ry="23" transform="rotate(120 60 50)" />
-            <ellipse cx="60" cy="27" rx="13" ry="23" transform="rotate(180 60 50)" />
-            <ellipse cx="60" cy="27" rx="13" ry="23" transform="rotate(240 60 50)" />
-            <ellipse cx="60" cy="27" rx="13" ry="23" transform="rotate(300 60 50)" />
+            <ellipse
+              cx="60"
+              cy="27"
+              rx="13"
+              ry="23"
+              transform="rotate(60 60 50)"
+            />
+            <ellipse
+              cx="60"
+              cy="27"
+              rx="13"
+              ry="23"
+              transform="rotate(120 60 50)"
+            />
+            <ellipse
+              cx="60"
+              cy="27"
+              rx="13"
+              ry="23"
+              transform="rotate(180 60 50)"
+            />
+            <ellipse
+              cx="60"
+              cy="27"
+              rx="13"
+              ry="23"
+              transform="rotate(240 60 50)"
+            />
+            <ellipse
+              cx="60"
+              cy="27"
+              rx="13"
+              ry="23"
+              transform="rotate(300 60 50)"
+            />
           </g>
           <circle cx="60" cy="50" r="7" fill="#efd98c" />
           <circle cx="58" cy="48" r="2" fill="#fff7d5" />
@@ -805,18 +1011,7 @@
       </defs>
     </svg>
 
-    <div class="jasmine-field" aria-hidden="true">
-      <svg class="jasmine j1" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j2" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j3" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j4" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j5" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j6" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j7" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j8" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j9" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-      <svg class="jasmine j10" viewBox="0 0 120 120"><use href="#jasmine" /></svg>
-    </div>
+    <div class="jf" id="jf" aria-hidden="true"></div>
 
     <div id="gate">
       <div class="door l"></div>
@@ -836,56 +1031,33 @@
           <div class="fam rv d2">Together with their families</div>
           <div class="name foil rv d2">Muhammad<br />Junaid</div>
           <div class="div rv d3"><i></i></div>
-          <!-- <div class="par rv d3"><small>Son of</small>Orangzeb</div> -->
-           <div class="name foil rv d2">Son of<br />Orangzeb</div>
+          <div class="name foil rv d2">Son of<br />Orangzeb</div>
           <div class="amp rv d3">&amp;</div>
-          <!-- <div class="par rv d4"><small>Daughter of</small>Ubaidullah</div> -->
-           <div class="name foil rv d2">Daughter of<br />Ubaidullah</div>
+          <div class="name foil rv d2">Daughter of<br />Ubaidullah</div>
           <div class="div rv d4"><i></i></div>
           <p class="inv rv d4">
             cordially invite you to celebrate this joyous occasion with them
           </p>
         </div>
-        <div class="scroll" aria-hidden="true"></div>
+        <div class="drip" aria-hidden="true"></div>
       </section>
 
       <section>
         <div class="eyebrow cz rv">Save the Date</div>
-        <div class="date rv d2">
-          <svg
-            class="cn"
-            style="
-              position: absolute;
-              top: -1px;
-              left: -1px;
-              width: 30px;
-              height: 30px;
-              color: var(--gold);
-            "
-            viewBox="0 0 60 60"
-          >
-            <use href="#corner" />
-          </svg>
-          <svg
-            class="cn"
-            style="
-              position: absolute;
-              bottom: -1px;
-              right: -1px;
-              width: 30px;
-              height: 30px;
-              color: var(--gold);
-              transform: scale(-1);
-            "
-            viewBox="0 0 60 60"
-          >
-            <use href="#corner" />
-          </svg>
-          <div class="dow cz">Sunday</div>
-          <div class="num foil">13</div>
-          <div class="my cz">December 2026</div>
-          <div class="in ur">ان شاء اللہ</div>
+        <div class="win rv d2" id="win">
+          <div class="frame">
+            <div class="view">
+              <div class="dow cz">Sunday</div>
+              <div class="num foil">13</div>
+              <div class="my cz">December 2026</div>
+              <div class="date-ur ur">ان شاء اللہ</div>
+            </div>
+            <div class="sh l"><i class="kn"></i></div>
+            <div class="sh r"><i class="kn"></i></div>
+          </div>
+          <div class="rope" id="rope" aria-hidden="true"></div>
         </div>
+
         <div class="cd rv d3" id="cd" aria-live="off"></div>
         <a class="btn rv d3"
           >Add to Calendar</a
@@ -894,26 +1066,46 @@
 
       <section>
         <div class="eyebrow cz rv">The Celebration</div>
-        <div class="card rv d2">
-          <svg class="cn a" viewBox="0 0 60 60"><use href="#corner" /></svg>
-          <svg class="cn b" viewBox="0 0 60 60"><use href="#corner" /></svg>
-          <svg class="cn c" viewBox="0 0 60 60"><use href="#corner" /></svg>
-          <svg class="cn d" viewBox="0 0 60 60"><use href="#corner" /></svg>
-          <div class="ur">ولیمہ</div>
-          <h2>Waleema</h2>
-          <div class="eyebrow cz">Grand Reception</div>
-          <div class="div"><i></i></div>
-          <div class="when">Sunday, 13 December 2026</div>
-          <div class="times">
-            <div><small>Gathering</small><b>12:00 PM</b></div>
-            <div><small>Lunch</small><b>12:30 PM</b></div>
+        <div class="scr rv d2" id="scr">
+          <div class="rod"></div>
+          <div class="paper">
+            <div class="pin">
+              <div class="card">
+                <svg class="cn a" viewBox="0 0 60 60">
+                  <use href="#corner" />
+                </svg>
+                <svg class="cn b" viewBox="0 0 60 60">
+                  <use href="#corner" />
+                </svg>
+                <svg class="cn c" viewBox="0 0 60 60">
+                  <use href="#corner" />
+                </svg>
+                <svg class="cn d" viewBox="0 0 60 60">
+                  <use href="#corner" />
+                </svg>
+                <div class="ur">ولیمہ</div>
+                <h2>Waleema</h2>
+                <div class="eyebrow cz">Grand Reception</div>
+                <div class="div"><i></i></div>
+                <div class="when">Sunday, 13 December 2026</div>
+                <div class="times">
+                  <div><small>Gathering</small><b>12:00 PM</b></div>
+                  <div><small>Lunch</small><b>12:30 PM</b></div>
+                </div>
+                <div class="div"><i></i></div>
+                <div class="venue">Tania Marriage Lawn A</div>
+                <p class="addr">
+                  Rehmania Masjid Near Jungle School, Saeed-Abad, Baldia Town,
+                  Karachi
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="div"><i></i></div>
-          <div class="venue">Tania Marriage Lawn A</div>
-          <p class="addr">
-             Rehmania Masjid Near Jungle School, Saeed-Abad, Baldia Town, Karachi
-          </p>
-          
+          <div class="rod"></div>
+          <div class="ribbon"></div>
+          <div class="wax" id="wax" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><use href="#khatam" /></svg>
+          </div>
         </div>
       </section>
 
@@ -926,17 +1118,24 @@
             Your presence and prayers will make our special day even more
             memorable.
           </p>
-        
         </footer>
       </section>
     </main>
-    <div class="toast" id="toast">Address copied</div>
 
     <script>
       const $ = (s) => document.querySelector(s);
       const WED = new Date("2026-12-13T12:00:00+05:00");
       const ADDR =
-        "Tania Hall, Near Rehmania Masjid, Saeed-Abad, Baldia Town, Karachi";
+        "Tania Marriage Lawn A, Rehmania Masjid Near Jungle School, Saeed-Abad, Baldia Town, Karachi";
+      const sizes = [78, 96, 72, 92, 80, 100, 74, 90, 82, 94],
+        rests = [-12, 8, -16, 4, -9, 10, -14, 6, -10, 8];
+      $("#jf").innerHTML = sizes
+        .map(
+          (s, i) =>
+            `<svg class="jasmine" style="left:${i * 10 + 1}%;--size:${s}px;--rest:${rests[i]}px;animation-delay:${0.2 + i * 0.6}s" viewBox="0 0 120 120"><use href="#jasmine"/></svg>`,
+        )
+        .join("");
+
       function openGate() {
         const g = $("#gate");
         if (g.classList.contains("open")) return;
@@ -948,6 +1147,7 @@
         setTimeout(() => g.remove(), 2800);
       }
       $("#seal").onclick = openGate;
+
       const io = new IntersectionObserver(
         (es) =>
           es.forEach((e) => {
@@ -958,7 +1158,48 @@
           }),
         { threshold: 0.15 },
       );
-      document.querySelectorAll(".rv").forEach((e) => io.observe(e));
+      document.querySelectorAll(".rv:not(#scr)").forEach((e) => io.observe(e));
+
+      /* rope pull -> window opens */
+      const win = $("#win");
+      function pullRope() {
+        if (win.classList.contains("open") || win.classList.contains("pull"))
+          return;
+        win.classList.add("pull");
+        setTimeout(() => win.classList.add("open"), 200);
+        setTimeout(() => win.classList.remove("pull"), 900);
+      }
+      new IntersectionObserver(
+        (es, o) => {
+          if (es[0].isIntersecting) {
+            o.disconnect();
+            pullRope();
+          }
+        },
+        { threshold: 0.25 },
+      ).observe(win);
+
+      /* wax seal -> scroll unrolls */
+      const scr = $("#scr");
+      function openScroll() {
+        if (scr.classList.contains("open")) return;
+        scr.classList.add("open");
+      }
+      const scrRevealInset = Math.round(window.innerHeight * 0.35);
+      new IntersectionObserver(
+        (es, o) => {
+          if (es[0].isIntersecting) {
+            o.disconnect();
+            scr.classList.add("in");
+            openScroll();
+          }
+        },
+        {
+          rootMargin: `-${scrRevealInset}px 0px -${scrRevealInset}px 0px`,
+          threshold: 0.25,
+        },
+      ).observe(scr);
+
       const pad = (n) => String(n).padStart(2, "0");
       function tick() {
         const s = Math.max(0, Math.floor((WED - Date.now()) / 1000));
@@ -979,6 +1220,7 @@
       }
       tick();
       setInterval(tick, 1000);
+
       $("#cal").href =
         "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
         encodeURIComponent("Waleema – Muhammad Junaid") +
@@ -986,19 +1228,6 @@
         encodeURIComponent("Gathering 12:00 PM\nLunch 12:30 PM") +
         "&location=" +
         encodeURIComponent(ADDR);
-      $("#map").href =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        encodeURIComponent(ADDR);
-      $("#cp").onclick = () => {
-        const t = $("#toast"),
-          done = () => {
-            t.classList.add("on");
-            setTimeout(() => t.classList.remove("on"), 1800);
-          };
-        if (navigator.clipboard)
-          navigator.clipboard.writeText(ADDR).then(done, done);
-        else done();
-      };
     </script>
   </body>
 </html>
